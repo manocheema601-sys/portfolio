@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scribe & Folio - Extension Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- LEFT PANEL: EXTENSION SIDEBAR -->
+    <aside class="extension-sidebar">
+      
+      <!-- Extension Header -->
+      <header class="extension-header">
+        <div class="logo-container">
+          <div class="logo-icon">S</div>
+          <div class="logo-text">Scribe&Folio</div>
+        </div>
+        <div class="logo-subtext">Portfolio Generator</div>
+      </header>
+
+      <!-- Progress Wizard -->
+      <div class="wizard-progress">
+        <div class="progress-line-fill" id="progressLine"></div>
+        <div class="step-node active" id="node1">
+          <div class="step-number">1</div>
+          <div class="step-label">Extract</div>
+        </div>
+        <div class="step-node" id="node2">
+          <div class="step-number">2</div>
+          <div class="step-label">Refine</div>
+        </div>
+        <div class="step-node" id="node3">
+          <div class="step-number">3</div>
+          <div class="step-label">Deploy</div>
+        </div>
+      </div>
+
+      <!-- Screens -->
+      <div class="wizard-screens">
+        
+        <!-- STEP 1: CV Extraction Form -->
+        <div class="wizard-screen active" id="step1">
+          <div class="parsed-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            CV Extracted Successfully
+          </div>
+          <h2 class="screen-title">Review Details</h2>
+          <p class="screen-description">We've parsed the uploaded CV. Edit the fields below to update your portfolio live.</p>
+          
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="inputName" value="Zahid Riasat">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Professional Title</label>
+            <input type="text" class="form-input" id="inputTitle" value="Electric & Electronic Supervisor">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Professional Summary</label>
+            <textarea class="form-textarea" id="inputSummary">To work in a large most multi-national organization. Where I can find opportunities to explore my potential getting valueable experience related to my professional expertise for my future career as well as contributing my best energies in the progress and uplift of the orgnization.</textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Key Skills</label>
+            <div class="skills-editor-wrapper">
+              <div class="skill-chip">Devices Handlings <span class="skill-chip-delete">×</span></div>
+              <div class="skill-chip">Trouble Shooting & Wiring <span class="skill-chip-delete">×</span></div>
+              <div class="skill-chip">Complete CCTV System <span class="skill-chip-delete">×</span></div>
+              <div class="skill-chip">Access Control System <span class="skill-chip-delete">×</span></div>
+              <button class="add-skill-btn">+ Add Skill</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Theme Selector -->
+        <div class="wizard-screen" id="step2">
+          <h2 class="screen-title">Select Theme</h2>
+          <p class="screen-description">Choose a curated design direction. Your live preview will update instantly.</p>
+          
+          <div class="theme-grid">
+            <div class="theme-card active" data-theme="minimal">
+              <div class="theme-preview-dot">M</div>
+              <div class="theme-card-info">
+                <div class="theme-card-name">Minimal</div>
+                <div class="theme-card-desc">Literary, spacious, & editorial</div>
+              </div>
+              <div class="theme-checkmark">✓</div>
+            </div>
+
+            <div class="theme-card" data-theme="corporate">
+              <div class="theme-preview-dot" style="font-family: var(--font-sans);">C</div>
+              <div class="theme-card-info">
+                <div class="theme-card-name">Corporate</div>
+                <div class="theme-card-desc">Executive, sleek, & structured</div>
+              </div>
+              <div class="theme-checkmark">✓</div>
+            </div>
+
+            <div class="theme-card" data-theme="creative">
+              <div class="theme-preview-dot" style="color:#C15C3D; border-color:#C15C3D;">A</div>
+              <div class="theme-card-info">
+                <div class="theme-card-name">Avant-Garde</div>
+                <div class="theme-card-desc">Warm tones, bold serif, staggered</div>
+              </div>
+              <div class="theme-checkmark">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Deploy -->
+        <div class="wizard-screen" id="step3">
+          <h2 class="screen-title">Ready to Launch</h2>
+          <p class="screen-description">Configure your deployment settings before generating your static portfolio.</p>
+          
+          <div class="deploy-settings">
+            <div class="deploy-option">
+              <div>
+                <div class="deploy-option-label">Custom Domain</div>
+                <div class="deploy-option-desc">zahidriasat.folio.pro</div>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox" checked>
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="deploy-option">
+              <div>
+                <div class="deploy-option-label">SEO Optimization</div>
+                <div class="deploy-option-desc">Auto-generate meta tags</div>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox" checked>
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="deploy-option">
+              <div>
+                <div class="deploy-option-label">Download Package</div>
+                <div class="deploy-option-desc">Export HTML/CSS zip</div>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Actions -->
+      <footer class="extension-footer" id="wizardFooter">
+        <button class="btn btn-secondary" id="btnBack" style="visibility: hidden;">Back</button>
+        <button class="btn btn-primary" id="btnNext">Continue <span class="btn-icon">→</span></button>
+      </footer>
+
+      <!-- Generator Overlay -->
+      <div class="deploy-overlay" id="deployOverlay">
+        <svg class="spinner-ring" viewBox="0 0 80 80">
+          <circle class="bg" cx="40" cy="40" r="36"></circle>
+          <circle class="val" cx="40" cy="40" r="36"></circle>
+        </svg>
+        <h3 class="deploy-status-header">Generating Portfolio</h3>
+        <p class="deploy-status-sub" id="deployStatusSub">Initializing build process...</p>
+        <div class="console-output" id="consoleOutput">
+          <div class="console-line">> System initialized.</div>
+        </div>
+      </div>
+
+      <!-- Success Card -->
+      <div class="deploy-overlay" id="successOverlay" style="background-color: var(--white);">
+        <div class="success-card active">
+          <div class="success-seal">✓</div>
+          <h2 class="success-title">Website Published</h2>
+          <p class="success-desc">Your portfolio has been beautifully rendered and deployed globally. It's ready to be shared.</p>
+          <div class="success-actions">
+            <button class="btn btn-primary" style="width: 100%;" onclick="location.reload()">View Live Site</button>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="location.reload()">Return to Dashboard</button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT PANEL: PREVIEW PANE -->
+    <main class="preview-pane">
+      <div class="browser-mockup">
+        
+        <div class="browser-header">
+          <div class="browser-dots">
+            <div class="browser-dot red"></div>
+            <div class="browser-dot yellow"></div>
+            <div class="browser-dot green"></div>
+          </div>
+          <div class="browser-address-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span class="browser-address-text">zahidriasat.folio.pro</span>
+          </div>
+        </div>
+
+        <div class="browser-viewport">
+          <div class="live-badge">
+            <div class="live-badge-pulse"></div> LIVE PREVIEW
+          </div>
+          
+          <div class="preview-content theme-minimal" id="previewContent">
+            
+            <div class="p-header">
+              <div>
+                <h1 class="p-name" id="prevName">Zahid Riasat</h1>
+                <h2 class="p-title" id="prevTitle">Electric & Electronic Supervisor</h2>
+              </div>
+              <div class="p-meta">
+                Zahidcheema450@gmail.com<br>+966590794782<br>Madinah, KSA
+              </div>
+            </div>
+
+            <p class="p-summary" id="prevSummary">
+              To work in a large most multi-national organization. Where I can find opportunities to explore my potential getting valueable experience related to my professional expertise for my future career as well as contributing my best energies in the progress and uplift of the orgnization.
+            </p>
+
+            <div class="p-layout">
+              <div class="p-main-col">
+                <h3 class="p-section-title">Work Experience</h3>
+                
+                <div class="p-exp-grid">
+                  <div class="p-exp-item">
+                    <div class="p-exp-header">
+                      <div class="p-exp-role">Electrical Foreman</div>
+                      <div class="p-exp-company">Saudi BIN LADIN Group</div>
+                    </div>
+                    <div class="p-exp-date">2018 - Present • KSA, Madinah</div>
+                    <div class="p-exp-desc">Madinah Haram Umbrella and water misting Project</div>
+                  </div>
+
+                  <div class="p-exp-item">
+                    <div class="p-exp-header">
+                      <div class="p-exp-role">Electrical Supervisor</div>
+                      <div class="p-exp-company">SAE Ltd KSA</div>
+                    </div>
+                    <div class="p-exp-date">2015 - 2018 • Madinah</div>
+                    <div class="p-exp-desc">Umbrella and water Misting Project</div>
+                  </div>
+
+                  <div class="p-exp-item">
+                    <div class="p-exp-header">
+                      <div class="p-exp-role">Electrical & Welding Supervisor</div>
+                      <div class="p-exp-company">Arabian Industrial Fibers Company</div>
+                    </div>
+                    <div class="p-exp-date">2014 - 2015 • KSA</div>
+                    <div class="p-exp-desc">IBN RUSHD Expension Project</div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="p-side-col p-skills-and-edu">
+                <div>
+                  <h3 class="p-section-title">Core Skills</h3>
+                  <div class="p-skill-list">
+                    <div class="p-skill-item">Devices Handlings</div>
+                    <div class="p-skill-item">Trouble Shooting & Wiring</div>
+                    <div class="p-skill-item">Complete CCTV System</div>
+                    <div class="p-skill-item">Access Control System</div>
+                    <div class="p-skill-item">Motor wiring</div>
+                    <div class="p-skill-item">Welding</div>
+                  </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                  <h3 class="p-section-title">Education</h3>
+                  <div class="p-edu-item">
+                    <div class="p-edu-degree">Diploma In Electrical</div>
+                    <div class="p-edu-school">PSEC Pakistan</div>
+                  </div>
+                  <div class="p-edu-item">
+                    <div class="p-edu-degree">Matriculation (S.S.C)</div>
+                    <div class="p-edu-school">BISE Gujranwala</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
